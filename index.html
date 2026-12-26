@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruiyang Ma (马瑞阳) | Peking University</title>
+<meta name="description" content="Ruiyang Ma is a Ph.D. student at Peking University working on LLM inference infrastructure, RSI agent systems, computer architecture and interconnects, and electronic design automation. Publications, open source projects and experience.">
+<link rel="icon" href="avatar.jpg">
+<style>
+:root {
+  --ink:#191e34; --text:#424853; --sub:#656e7c; --accent:#195fb5;
+  --rule:#e5e9ef; --wash:#edf4ff; --paper:white;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:78px}
+body {margin:0;background:var(--paper);color:var(--text);font:15px/1.68 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a {color:var(--accent);text-decoration:none;text-underline-offset:3px}
+a:hover {text-decoration:underline}
+a:focus-visible,button:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+button {font:inherit;cursor:pointer;background:none;color:inherit;border:0;padding:0}
+h1,h2,h3,p,ul,dl,dd {margin:0}
+h1,h2,h3,strong {color:var(--ink)}
+a strong {color:inherit}
+svg {display:block;flex:none}
+[hidden] {display:none!important}
+.container {max-width:988px;margin:auto;padding-inline:32px}
+header {position:sticky;top:0;z-index:5;background:#fffffff5;backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+header .container,nav,.contact,.contact a,.head,.filters,.actions,.action,.cite-top,footer,.top,.stats {display:flex;align-items:center}
+header .container {height:56px;justify-content:space-between}
+.brand {color:var(--ink);font-weight:650;font-size:18px;letter-spacing:-.5px}
+.brand:hover,nav a:hover,.action:hover,.top:hover {text-decoration:none;color:var(--accent)}
+nav {gap:4px}
+nav a {font-size:13.5px;font-weight:500;color:#4e5663;line-height:30px;padding:0 9px;border-radius:6px}
+nav a[aria-current],nav a:hover {color:var(--accent);background:var(--wash)}
+#toggle {display:none}
+#about {display:grid;grid-template-columns:190px 1fr;column-gap:44px;align-items:start;padding:60px 0 50px}
+h1 {display:flex;align-items:baseline;gap:12px;font-size:36px;line-height:1.22;letter-spacing:-1.25px;font-weight:700}
+h1 span {font-size:22px;font-weight:400;letter-spacing:.02em;color:var(--sub)}
+.role {margin:5px 0 14px;font-size:16px;color:#545c69}
+.role a {color:inherit}
+.role a:hover {color:var(--accent)}
+.bio {line-height:1.76}
+.bio a,.rows a {font-weight:500}
+.photo {grid-column:1;grid-row:1/4;border-radius:50%;box-shadow:0 4px 18px #102e5c18;margin-top:3px;overflow:hidden}
+.photo img {display:block;width:100%;height:auto}
+.contact {gap:8px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;font-weight:500}
+.contact a,.action,.top {gap:6px}
+.contact a,.action {padding:5px 13px;border:1px solid #dfe5ee;border-radius:20px;transition:background .15s,color .15s}
+.contact a:hover,.action:hover {text-decoration:none;background:var(--accent);border-color:var(--accent);color:white}
+.contact svg {width:16px;height:16px}
+section {padding:33px 0;border-top:1px solid var(--rule)}
+#news {padding-top:0;border:0}
+.head {gap:12px;margin-bottom:19px}
+h2 {font-size:22px;line-height:1.32;letter-spacing:-.55px}
+.head::after {content:'';height:1px;background:var(--rule);flex:1}
+.head > a {order:2;white-space:nowrap;font-size:13px;font-weight:500}
+.stats {gap:32px;margin-bottom:14px}
+.stats div {text-align:center;color:var(--sub);font-weight:500;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+.stats b {display:block;color:var(--accent);font-size:27px;letter-spacing:-.6px;line-height:1.28}
+.stats a {margin-left:auto;font-size:12px;color:var(--sub)}
+#news .rows {gap:0 14px;grid-template-columns:81px 1fr}
+#news :is(dt,dd) {padding-block:9px;border-bottom:1px solid #edf0f5}
+#news .latest {color:var(--accent);font-weight:600}
+#expand,#more {color:var(--accent);font-size:14px;font-weight:500;margin-top:12px}
+#expand:hover,#more:hover {text-decoration:underline}
+#papers .head {margin-bottom:15px}
+.filters {gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters button {border:1px solid var(--rule);background:#f8f9fb;border-radius:20px;padding:4px 14px;font-weight:500;font-size:13px}
+.filters button:hover {color:var(--accent);border-color:var(--accent)}
+.filters button[aria-pressed=true] {background:var(--accent);border-color:var(--accent);color:white}
+.paper {display:grid;grid-template-columns:114px 1fr;column-gap:18px;align-items:start;padding:16px 10px;margin:0 -10px;border-radius:9px}
+.paper:hover {background:#f8faff}
+.venue {color:var(--accent);background:var(--wash);text-align:center;font-weight:600;font-size:12.5px;padding:4px 0;border-radius:6px;line-height:1.55;white-space:nowrap}
+.paper h3 {font-size:16px;font-weight:600;line-height:1.48;letter-spacing:-.2px}
+.paper h3 a {color:inherit}
+.paper h3 a:hover {color:var(--accent)}
+.authors {font-size:14px;color:#545d6b;line-height:1.55;margin:5px 0 8px}
+.authors strong {color:var(--accent);font-weight:600}
+.actions {flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:500;color:var(--accent)}
+.action {gap:5px;padding:2px 10px}
+.action svg {width:14px;height:14px}
+.note,.accepted {color:#345595;padding-left:5px;font-weight:600}
+#more {display:block;margin:14px auto 0}
+.rows {display:grid;gap:12px 16px;grid-template-columns:100px 1fr;font-size:14.5px}
+.rows dt {color:var(--sub);font-size:13.5px;line-height:1.84;font-variant-numeric:tabular-nums}
+.rows dd strong {font-weight:600}
+.rows dd p {color:var(--sub);font-size:14px;margin-top:2px}
+.projects {display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.projects article {border:1px solid var(--rule);border-radius:10px;padding:16px 19px}
+.projects h3 {font-size:16px;line-height:1.4;font-weight:600}
+.projects p {margin-top:6px;font-size:14px;line-height:1.65}
+#talks .rows {row-gap:20px}
+#talks a {font-size:15px;line-height:1.5;font-weight:600;color:var(--ink)}
+#talks a:hover {color:var(--accent)}
+#experience .rows {grid-template-columns:155px 1fr;row-gap:19px}
+#experience dt {position:relative;padding-left:18px;font-size:13px}
+#experience dt::before {content:'';position:absolute;width:7px;height:7px;border:2px solid var(--accent);border-radius:100%;left:0;top:6px;background:white;z-index:1}
+#experience dt:not(:last-of-type)::after {content:'';position:absolute;width:1px;left:5px;background:#d8e4f9;top:10px;height:calc(100% + 19px)}
+footer {justify-content:space-between;padding:22px 0 35px;border-top:1px solid var(--rule);color:var(--sub);font-size:13px}
+.top {color:var(--sub)}
+dialog {width:min(610px,92vw);background:var(--paper);color:var(--ink);border:none;border-radius:14px;box-shadow:0 12px 50px #0002;padding:24px}
+dialog::backdrop {background:#181f3366}
+.cite-top {justify-content:space-between}
+.cite-top button {font-size:26px;line-height:1;padding:2px 5px}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace;padding:18px;background:#f6f8fc;border-radius:6px;max-height:55vh;overflow:auto}
+#copy {color:white;background:var(--accent);border-radius:6px;padding:6px 14px;font-size:14px}
+@media(max-width:940px) {
+ .container {padding-inline:26px}
+ nav {gap:0}
+ nav a {padding:0 7px;font-size:13px}
+ #about {column-gap:32px;grid-template-columns:164px 1fr}
+}
+@media(max-width:815px) {
+ #toggle {display:block;padding:10px;margin-right:-10px}
+ nav {display:none;position:absolute;inset:56px 0 auto;padding:12px 18px 16px;background:var(--paper);box-shadow:0 10px 12px #1024560a;border-bottom:1px solid var(--rule);gap:2px}
+ nav.open {display:grid;grid-template-columns:1fr 1fr}
+ nav a {line-height:41px;font-size:14px}
+ #about {padding:38px 0;column-gap:25px;grid-template-columns:1fr 140px}
+ .photo {grid-column:2;grid-row:1/3}
+ .contact {grid-column:1/-1}
+}
+@media(min-width:681px) and (max-width:815px){
+ #about {grid-template-columns:140px 1fr}
+ .photo {grid-column:1;grid-row:1/3}
+}
+@media(max-width:680px) {
+ .container {padding-inline:20px}
+ .brand {font-size:17px}
+ #about {padding:30px 0 35px;grid-template-columns:95px 1fr;column-gap:20px;row-gap:16px}
+ .photo {grid-column:1;grid-row:1;align-self:center;margin:0}
+ h1 {font-size:29px;gap:4px 8px;letter-spacing:-1px;flex-wrap:wrap}
+ h1 span {font-size:18px}
+ .role {font-size:14px;margin:5px 0 0;line-height:1.5}
+ .bio,.contact {grid-column:1/-1}
+ .contact {margin-top:0;font-size:13px;gap:7px}
+ .contact a {padding:5px 10px}
+ .stats {gap:5px;flex-wrap:wrap;justify-content:space-between}
+ .stats a {width:100%;font-size:11.5px;text-align:right;margin-top:6px}
+ .stats div {font-size:10px}
+ .stats b {font-size:24px}
+ section {padding:25px 0}
+ .head {margin-bottom:16px;gap:12px}
+ h2 {font-size:21px}
+ .filters {gap:5px}
+ .filters button {font-size:12.5px;padding:5px 10px}
+ .projects {grid-template-columns:1fr}
+ .paper {grid-template-columns:1fr;row-gap:8px;padding:15px 10px}
+ .venue {justify-self:start;padding:3px 9px;font-size:12px}
+ .actions {gap:6px}
+ .rows,#news .rows {grid-template-columns:73px 1fr;column-gap:8px}
+ .rows dt {font-size:12.5px}
+ #talks .rows,#experience .rows {display:block}
+ #talks dd,#experience dd {margin:2px 0 17px}
+ #talks dd:last-child,#experience dd:last-child {margin-bottom:0}
+ #experience dt::after {display:none}
+ #experience dd {margin-left:18px}
+ footer {font-size:13px}
+}
+@media(max-width:480px) {
+ .role span {display:block}
+ .role i {display:none}
+ #about {grid-template-columns:26% 1fr;column-gap:15px}
+ h1 {font-size:clamp(23px,6.8vw,30px)}
+ h1 span {font-size:clamp(14px,4vw,18px)}
+}
+@media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+@media print {
+ header,.filters,.actions button,footer,dialog,#expand,#more {display:none!important}
+ .paper[hidden],#earlier[hidden] {display:grid!important}
+ .paper,article,dd {break-inside:avoid}
+ h2 {break-after:avoid}
+ .container {padding:0}
+ #about {padding:0 0 24px}
+ section {padding-block:20px}
+}
+.short {display:none}
+@media(max-width:500px){
+ .address {display:none}
+ .short {display:inline}
+ .contact {gap:6px}
+ .contact a {padding:5px 9px;gap:5px}
+ .role a {white-space:nowrap}
+}
+@media(max-width:375px){
+ .contact a {padding:5px 7px;font-size:12px}
+ .contact svg {width:13px;height:13px}
+ .role a {white-space:normal}
+}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+ <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.17c-3.24.71-3.92-1.38-3.92-1.38-.53-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.59-.29-5.31-1.29-5.31-5.74 0-1.27.45-2.31 1.19-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.2 1.19a11.14 11.14 0 0 1 5.83 0c2.22-1.5 3.19-1.19 3.19-1.19.65 1.6.24 2.78.12 3.07a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.73 5.44-5.33 5.73.42.37.8 1.08.8 2.19v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></g></symbol>
+ <symbol id="cap" viewBox="0 0 24 24"><path fill="currentColor" d="M0 8.8 12 3l12 5.8-12 5.9L0 8.8zm5 4.1 7 3.4 7-3.4v4.8q-7 5.3-14 0zM21.2 11.8l1.5-.8v7h-1.5z"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 2h9l5 5v15H5zM13 2v6h6M8 12h8m-8 4h6"/></symbol>
+ <symbol id="quote" viewBox="0 0 24 24"><path fill="currentColor" d="M3 13q0-8 8-9v3q-4 1-4 5h4v8H3zm11 0q0-8 8-9v3q-4 1-4 5h4v8h-8z"/></symbol>
+</defs></svg>
+<header>
+ <div class="container">
+  <a class="brand" href="#about" aria-label="Ruiyang Ma, Peking University">Ruiyang Ma</a>
+  <button id="toggle" type="button" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  <nav id="menu" aria-label="Page sections">
+   <a href="#about" aria-current="location">About</a><a href="#news">News</a><a href="#papers">Papers</a><a href="#projects">Open Source</a><a href="#talks">Talks</a><a href="#experience">Experience</a><a href="#awards">Awards</a>
+  </nav>
+ </div>
+</header>
+<main class="container">
+ <!-- Profile -->
+ <div id="about">
+  <div>
+   <h1>Ruiyang Ma <span lang="zh-Hans">/ 马瑞阳</span></h1>
+   <p class="role"><span>Ph.D. Student</span><i> · </i><a href="https://cs.pku.edu.cn/English/Home.htm">School of Computer Science</a>, <a href="https://english.pku.edu.cn/">Peking University</a></p>
+  </div>
+  <div class="photo"><img src="avatar.jpg" width="212" height="212" alt="Ruiyang Ma’s GitHub avatar"></div>
+  <p class="bio">I am a Ph.D. student in computer architecture at <strong>Peking University</strong>, advised by Prof. <a href="https://ceca.pku.edu.cn/en/people_/faculty_/guojie_luo/">Guojie Luo</a>. My research focuses on LLM inference infrastructure, RSI agent systems, computer architecture and interconnects, and electronic design automation. I contribute to <a href="https://github.com/sgl-project/sglang">SGLang</a> and <a href="https://github.com/kvcache-ai/Mooncake">Mooncake</a>. I received my bachelor’s degree in Computer Science and Technology from Northwestern Polytechnical University.</p>
+  <div class="contact">
+   <a aria-label="Email ruiyang@stu.pku.edu.cn" href="mailto:ruiyang@stu.pku.edu.cn"><svg aria-hidden="true"><use href="#mail"/></svg><span class="address">ruiyang@stu.pku.edu.cn</span><span class="short">Email</span></a>
+   <a href="https://scholar.google.com/citations?user=RSkVZJUAAAAJ&amp;hl=en"><svg aria-hidden="true"><use href="#cap"/></svg>Google Scholar</a>
+   <a href="https://github.com/magicYang1573"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+  </div>
+ </div>
+ <section id="news">
+  <div class="head"><h2>News</h2></div>
+  <!-- Google Scholar snapshot. Update the date with the counts. -->
+  <div class="stats">
+   <div><b>13</b>Publications</div>
+   <div><b>159</b>Citations</div>
+   <div><b>6</b>h-index</div>
+   <div><b>3</b>i10-index</div>
+   <a href="https://scholar.google.com/citations?user=RSkVZJUAAAAJ&amp;hl=en">Google Scholar · Dec 2026 ↗</a>
+  </div>
+  <dl class="rows">
+   <dt class="latest">Latest</dt><dd>Our paper <strong>SAC</strong> on disaggregated KV caching for sparse attention was accepted at <strong>ICLR 2027</strong>.</dd>
+   <dt>Dec 2026</dt><dd>I spoke at <a href="#talks">PyTorch Day China</a> about serving agentic workloads with Dynamo, SGLang, and Mooncake.</dd>
+   <dt>Aug 2026</dt><dd>We released <a href="https://arxiv.org/abs/2608.07009">HiSparse</a>, a hierarchical KV cache for sparse attention.</dd>
+  </dl>
+  <dl class="rows" id="earlier">
+   <dt>Apr 2026</dt><dd>Our paper on <a href="https://doi.org/10.1145/3805621.3807654">pooling Engram memory</a> appeared at EuroMLSys 2026.</dd>
+   <dt>Jan 2026</dt><dd><a href="https://ojs.aaai.org/index.php/AAAI/article/view/37051">DynamicRTL</a> appeared at AAAI 2026.</dd>
+  </dl>
+  <button id="expand" aria-expanded="false" aria-controls="earlier" hidden>Show more ↓</button>
+ </section>
+ <section id="papers">
+  <div class="head"><h2>Publications</h2><a href="https://dblp.org/pid/239/6409-4.html">View on DBLP ↗</a></div>
+  <div class="filters" role="group" aria-label="Filter publications" hidden>
+   <button data-filter="selected" aria-pressed="true">Selected</button>
+   <button data-filter="all" aria-pressed="false">All</button>
+   <button data-filter="llm" aria-pressed="false">AI Systems</button>
+   <button data-filter="memory" aria-pressed="false">Memory Systems</button>
+   <button data-filter="eda" aria-pressed="false">EDA</button>
+  </div>
+  <div id="list">
+   <article class="paper" data-tags="selected llm memory">
+    <span class="venue">ICLR 2027</span>
+    <div>
+     <h3><a href="https://arxiv.org/abs/2606.19746">SAC: Disaggregated KV Cache System for Sparse Attention LLMs with CXL</a></h3>
+     <p class="authors"><strong>Ruiyang Ma</strong>, Teng Ma, Junru Li, Hantian Zha, Xuchun Shang, Qingda Hu, Zheng Liu, Xinjun Yang, Tao Ma, Guojie Luo</p>
+     <div class="actions"><a class="action" href="https://arxiv.org/abs/2606.19746"><svg aria-hidden="true"><use href="#file"/></svg>arXiv</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button> <span class="accepted">Accepted at ICLR 2027</span></div>
+     <template>@inproceedings{ma2027sac,
+  title = {{SAC: Disaggregated KV Cache System for Sparse Attention LLMs with CXL}},
+  author = {Ruiyang Ma and Teng Ma and Junru Li and Hantian Zha and Xuchun Shang and Qingda Hu and Zheng Liu and Xinjun Yang and Tao Ma and Guojie Luo},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2027},
+  note = {Accepted},
+  eprint = {2606.19746},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2606.19746}
+}</template>
+    </div>
+   </article>
+   <article class="paper" data-tags="llm">
+    <span class="venue">arXiv 2026</span>
+    <div>
+     <h3><a href="https://arxiv.org/abs/2612.27830">PostSim: An Operator-Level Simulation Framework for Reinforcement Learning Post-Training</a></h3>
+     <p class="authors">Daikang Kuang, <strong>Ruiyang Ma</strong>, Huijun Yu, Mingyu Yuan, Guojie Luo</p>
+     <div class="actions"><a class="action" href="https://arxiv.org/abs/2612.27830"><svg aria-hidden="true"><use href="#file"/></svg>arXiv</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button></div>
+     <template>@misc{kuang2026postsim,
+  title = {{PostSim: An Operator-Level Simulation Framework for Reinforcement Learning Post-Training}},
+  author = {Daikang Kuang and Ruiyang Ma and Huijun Yu and Mingyu Yuan and Guojie Luo},
+  year = {2026},
+  eprint = {2612.27830},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2612.27830}
+}</template>
+    </div>
+   </article>
+   <article class="paper" data-tags="llm">
+    <span class="venue">arXiv 2026</span>
+    <div>
+     <h3><a href="https://arxiv.org/abs/2612.14413">TimelyRT: Compiling LLM Serving Engines with Explicit Time</a></h3>
+     <p class="authors">Zhuohang Bian, Xuxiao Yang, Zhuoran Li, <strong>Ruiyang Ma</strong>, Teng Ma, Zhe Zhou, Youwei Zhuo</p>
+     <div class="actions"><a class="action" href="https://arxiv.org/abs/2612.14413"><svg aria-hidden="true"><use href="#file"/></svg>arXiv</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button></div>
+     <template>@misc{bian2026timelyrt,
+  title = {{TimelyRT: Compiling LLM Serving Engines with Explicit Time}},
+  author = {Zhuohang Bian and Xuxiao Yang and Zhuoran Li and Ruiyang Ma and Teng Ma and Zhe Zhou and Youwei Zhuo},
+  year = {2026},
+  eprint = {2612.14413},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2612.14413}
+}</template>
+    </div>
+   </article>
+   <article class="paper" data-tags="llm memory">
+    <span class="venue">arXiv 2026</span>
+    <div>
+     <h3><a href="https://arxiv.org/abs/2610.15366">Compositional Performance Modeling of LLM Inference Clusters with Hierarchical KV Caching</a></h3>
+     <p class="authors"><strong>Ruiyang Ma</strong>, Sheng Qi, DaiKang Kuang, Teng Ma, Guojie Luo</p>
+     <div class="actions"><a class="action" href="https://arxiv.org/abs/2610.15366"><svg aria-hidden="true"><use href="#file"/></svg>arXiv</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button></div>
+     <template>@misc{ma2026compositional,
+  title = {{Compositional Performance Modeling of LLM Inference Clusters with Hierarchical KV Caching}},
+  author = {Ruiyang Ma and Sheng Qi and DaiKang Kuang and Teng Ma and Guojie Luo},
+  year = {2026},
+  eprint = {2610.15366},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2610.15366}
+}</template>
+    </div>
+   </article>
+   <article class="paper" data-tags="selected llm memory">
+    <span class="venue">arXiv 2026</span>
+    <div>
+     <h3><a href="https://arxiv.org/abs/2608.07009">HiSparse: Scaling Sparse-Attention Decoding with Hierarchical KV Cache Management</a></h3>
+     <p class="authors">Zhiqiang Xie, Zhangheng Huang, Tingwei Huang, Ziyi Xu, <strong>Ruiyang Ma</strong>, Christos Kozyrakis</p>
+     <div class="actions"><a class="action" href="https://arxiv.org/abs/2608.07009"><svg aria-hidden="true"><use href="#file"/></svg>arXiv</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button></div>
+     <template>@misc{xie2026hisparse,
+  title = {{HiSparse: Scaling Sparse-Attention Decoding with Hierarchical KV Cache Management}},
+  author = {Zhiqiang Xie and Zhangheng Huang and Tingwei Huang and Ziyi Xu and Ruiyang Ma and Christos Kozyrakis},
+  year = {2026},
+  eprint = {2608.07009},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2608.07009}
+}</template>
+    </div>
+   </article>
+   <article class="paper" data-tags="llm">
+    <span class="venue">arXiv 2026</span>
+    <div>
+     <h3><a href="https://arxiv.org/abs/2605.25550">DisagFusion: Asynchronous Pipeline Parallelism and Elastic Scheduling for Disaggregated Diffusion Serving</a></h3>
+     <p class="authors">Hantian Zha, Teng Ma, Yang Yong, Haiwen Fu, <strong>Ruiyang Ma</strong>, Wei Gao, Ruihao Gong, Xianglong Liu, Wei Wang, Yunpeng Chai</p>
+     <div class="actions"><a class="action" href="https://arxiv.org/abs/2605.25550"><svg aria-hidden="true"><use href="#file"/></svg>arXiv</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button></div>
+     <template>@misc{zha2026disagfusion,
+  title = {{DisagFusion: Asynchronous Pipeline Parallelism and Elastic Scheduling for Disaggregated Diffusion Serving}},
+  author = {Hantian Zha and Teng Ma and Yang Yong and Haiwen Fu and Ruiyang Ma and Wei Gao and Ruihao Gong and Xianglong Liu and Wei Wang and Yunpeng Chai},
+  year = {2026},
+  eprint = {2605.25550},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2605.25550}
+}</template>
+    </div>
+   </article>
+   <article class="paper" data-tags="selected llm memory">
+    <span class="venue">EuroMLSys 2026</span>
+    <div>
+     <h3><a href="https://arxiv.org/abs/2603.10087">Pooling Engram Conditional Memory in Large Language Models using CXL</a></h3>
+     <p class="authors"><strong>Ruiyang Ma</strong>, Teng Ma, Zhiyuan Su, Hantian Zha, Xinpeng Zhao, Xuchun Shang, Xingrui Yi, Zheng Liu, Zhu Cao, An Wu, Zhichong Dou, Ziqian Liu, Daikang Kuang, Guojie Luo</p>
+     <div class="actions"><a class="action" href="https://arxiv.org/abs/2603.10087"><svg aria-hidden="true"><use href="#file"/></svg>arXiv</a> <a class="action" href="https://doi.org/10.1145/3805621.3807654"><svg aria-hidden="true"><use href="#file"/></svg>Publisher</a> <a class="action" href="https://github.com/magicYang1573/engram-pool"><svg aria-hidden="true"><use href="#github"/></svg>Code</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button></div>
+     <template>@inproceedings{ma2026engram,
+  title = {{Pooling Engram Conditional Memory in Large Language Models using CXL}},
+  author = {Ruiyang Ma and Teng Ma and Zhiyuan Su and Hantian Zha and Xinpeng Zhao and Xuchun Shang and Xingrui Yi and Zheng Liu and Zhu Cao and An Wu and Zhichong Dou and Ziqian Liu and Daikang Kuang and Guojie Luo},
+  booktitle = {Proceedings of the Sixth European Workshop on Machine Learning and Systems},
+  year = {2026},
+  pages = {225--231},
+  doi = {10.1145/3805621.3807654},
+  url = {https://doi.org/10.1145/3805621.3807654}
+}</template>
+    </div>
+   </article>
+   <article class="paper" data-tags="selected eda">
+    <span class="venue">AAAI 2026</span>
+    <div>
+     <h3><a href="https://arxiv.org/abs/2511.09593">DynamicRTL: RTL Representation Learning for Dynamic Circuit Behavior</a></h3>
+     <p class="authors"><strong>Ruiyang Ma</strong>, Yunhao Zhou, Yipeng Wang, Yi Liu, Zhengyuan Shi, Ziyang Zheng, Kexin Chen, Zhiqiang He, Lingwei Yan, Gang Chen, Qiang Xu, Guojie Luo</p>
+     <div class="actions"><a class="action" href="https://arxiv.org/abs/2511.09593"><svg aria-hidden="true"><use href="#file"/></svg>arXiv</a> <a class="action" href="https://doi.org/10.1609/aaai.v40i1.37051"><svg aria-hidden="true"><use href="#file"/></svg>Publisher</a> <a class="action" href="https://github.com/magicYang1573/DynamicRTL"><svg aria-hidden="true"><use href="#github"/></svg>Code</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button></div>
+     <template>@inproceedings{ma2026dynamicrtl,
+  title = {{DynamicRTL: RTL Representation Learning for Dynamic Circuit Behavior}},
+  author = {Ruiyang Ma and Yunhao Zhou and Yipeng Wang and Yi Liu and Zhengyuan Shi and Ziyang Zheng and Kexin Chen and Zhiqiang He and Lingwei Yan and Gang Chen and Qiang Xu and Guojie Luo},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2026},
+  doi = {10.1609/aaai.v40i1.37051},
+  url = {https://doi.org/10.1609/aaai.v40i1.37051}
+}</template>
+    </div>
+   </article>
+   <article class="paper" data-tags="selected eda">
+    <span class="venue">ICCAD 2025</span>
+    <div>
+     <h3><a href="https://arxiv.org/abs/2508.14414">Wit-HW: Bug Localization in Hardware Design Code via Witness Test Case Generation</a></h3>
+     <p class="authors"><strong>Ruiyang Ma</strong>, Daikang Kuang, Ziqian Liu, Jiaxi Zhang, Ping Fan, Guojie Luo</p>
+     <div class="actions"><a class="action" href="https://arxiv.org/abs/2508.14414"><svg aria-hidden="true"><use href="#file"/></svg>arXiv</a> <a class="action" href="https://doi.org/10.1109/ICCAD66269.2025.11240909"><svg aria-hidden="true"><use href="#file"/></svg>Publisher</a> <a class="action" href="https://github.com/magicYang1573/Wit-HW"><svg aria-hidden="true"><use href="#github"/></svg>Code</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button></div>
+     <template>@inproceedings{ma2025withw,
+  title = {{Wit-HW: Bug Localization in Hardware Design Code via Witness Test Case Generation}},
+  author = {Ruiyang Ma and Daikang Kuang and Ziqian Liu and Jiaxi Zhang and Ping Fan and Guojie Luo},
+  booktitle = {IEEE/ACM International Conference on Computer-Aided Design (ICCAD)},
+  year = {2025},
+  pages = {1--9},
+  doi = {10.1109/ICCAD66269.2025.11240909},
+  url = {https://doi.org/10.1109/ICCAD66269.2025.11240909}
+}</template>
+    </div>
+   </article>
+   <article class="paper" data-tags="eda">
+    <span class="venue">GLSVLSI 2025</span>
+    <div>
+     <h3><a href="https://arxiv.org/abs/2506.00461">Bridging the Gap between Hardware Fuzzing and Industrial Verification</a></h3>
+     <p class="authors"><strong>Ruiyang Ma</strong>, Tianhao Wei, Jiaxi Zhang, Chun Yang, Jiangfang Yi, Guojie Luo</p>
+     <div class="actions"><a class="action" href="https://arxiv.org/abs/2506.00461"><svg aria-hidden="true"><use href="#file"/></svg>arXiv</a> <a class="action" href="https://doi.org/10.1145/3716368.3735190"><svg aria-hidden="true"><use href="#file"/></svg>Publisher</a> <a class="action" href="https://github.com/magicYang1573/fast-hw-fuzz"><svg aria-hidden="true"><use href="#github"/></svg>Code</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button></div>
+     <template>@inproceedings{ma2025bridging,
+  title = {{Bridging the Gap between Hardware Fuzzing and Industrial Verification}},
+  author = {Ruiyang Ma and Tianhao Wei and Jiaxi Zhang and Chun Yang and Jiangfang Yi and Guojie Luo},
+  booktitle = {Proceedings of the Great Lakes Symposium on VLSI},
+  year = {2025},
+  pages = {626--633},
+  doi = {10.1145/3716368.3735190},
+  url = {https://doi.org/10.1145/3716368.3735190}
+}</template>
+    </div>
+   </article>
+   <article class="paper" data-tags="eda">
+    <span class="venue">TCAD 2025</span>
+    <div>
+     <h3><a href="https://doi.org/10.1109/TCAD.2024.3430195">NoCFuzzer: Automating NoC Verification in UVM</a></h3>
+     <p class="authors"><strong>Ruiyang Ma</strong>, Jiayi Huang, Shijian Zhang, Yuan Xie, Guojie Luo</p>
+     <div class="actions"><a class="action" href="https://doi.org/10.1109/TCAD.2024.3430195"><svg aria-hidden="true"><use href="#file"/></svg>Paper</a> <a class="action" href="https://github.com/magicYang1573/noc-fuzzer-src"><svg aria-hidden="true"><use href="#github"/></svg>Code</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button></div>
+     <template>@article{ma2025nocfuzzer,
+  title = {{NoCFuzzer: Automating NoC Verification in UVM}},
+  author = {Ruiyang Ma and Jiayi Huang and Shijian Zhang and Yuan Xie and Guojie Luo},
+  journal = {IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems},
+  year = {2025},
+  volume = {44},
+  number = {1},
+  pages = {371--384},
+  doi = {10.1109/TCAD.2024.3430195},
+  url = {https://doi.org/10.1109/TCAD.2024.3430195}
+}</template>
+    </div>
+   </article>
+   <article class="paper" data-tags="selected eda">
+    <span class="venue">LAD 2024</span>
+    <div>
+     <h3><a href="https://arxiv.org/abs/2406.04373">VerilogReader: LLM-Aided Hardware Test Generation</a></h3>
+     <p class="authors"><strong>Ruiyang Ma</strong>, Yuxin Yang, Ziqian Liu, Jiaxi Zhang, Min Li, Junhua Huang, Guojie Luo</p>
+     <div class="actions"><a class="action" href="https://arxiv.org/abs/2406.04373"><svg aria-hidden="true"><use href="#file"/></svg>arXiv</a> <a class="action" href="https://ieeexplore.ieee.org/document/10691801"><svg aria-hidden="true"><use href="#file"/></svg>Publisher</a> <a class="action" href="https://github.com/magicYang1573/llm-hardware-test-generation"><svg aria-hidden="true"><use href="#github"/></svg>Code</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button> <span class="note">Best Paper Nomination</span></div>
+     <template>@inproceedings{ma2024verilogreader,
+  title = {{VerilogReader: LLM-Aided Hardware Test Generation}},
+  author = {Ruiyang Ma and Yuxin Yang and Ziqian Liu and Jiaxi Zhang and Min Li and Junhua Huang and Guojie Luo},
+  booktitle = {IEEE International Workshop on LLM-Aided Design (LAD)},
+  year = {2024},
+  pages = {1--5},
+  url = {https://ieeexplore.ieee.org/document/10691801}
+}</template>
+    </div>
+   </article>
+   <article class="paper" data-tags="eda">
+    <span class="venue">DATE 2024</span>
+    <div>
+     <h3><a href="https://past.date-conference.com/proceedings-archive/2024/DATA/571_pdf_upload.pdf">An Endeavor to Industrialize Hardware Fuzzing: Automating NoC Verification in UVM</a></h3>
+     <p class="authors"><strong>Ruiyang Ma</strong>, Huatao Zhao, Jiayi Huang, Shijian Zhang, Guojie Luo</p>
+     <div class="actions"><a class="action" href="https://past.date-conference.com/proceedings-archive/2024/DATA/571_pdf_upload.pdf"><svg aria-hidden="true"><use href="#file"/></svg>Paper</a> <button class="action bib" hidden><svg aria-hidden="true"><use href="#quote"/></svg>BibTeX</button></div>
+     <template>@inproceedings{ma2024endeavor,
+  title = {{An Endeavor to Industrialize Hardware Fuzzing: Automating NoC Verification in UVM}},
+  author = {Ruiyang Ma and Huatao Zhao and Jiayi Huang and Shijian Zhang and Guojie Luo},
+  booktitle = {Design, Automation \&amp; Test in Europe Conference \&amp; Exhibition (DATE)},
+  year = {2024},
+  pages = {1--2},
+  doi = {10.23919/DATE58400.2024.10546548},
+  url = {https://past.date-conference.com/proceedings-archive/2024/DATA/571_pdf_upload.pdf}
+}</template>
+    </div>
+   </article>
+  </div>
+  <button id="more" hidden>Show all publications ↓</button>
+ </section>
+ <section id="projects">
+  <div class="head"><h2>Open Source</h2><a href="https://github.com/magicYang1573?tab=repositories">GitHub ↗</a></div>
+  <div class="projects">
+   <article><h3><a href="https://github.com/sgl-project/sglang">SGLang ↗</a></h3><p>I contribute to HiCache, HiSparse, and the integration of Mooncake EngramStore.</p></article>
+   <article><h3><a href="https://github.com/kvcache-ai/Mooncake">Mooncake ↗</a></h3><p>I contribute to EngramStore and KV cache management in Mooncake Store.</p></article>
+  </div>
+ </section>
+ <section id="talks">
+  <div class="head"><h2>Talks &amp; Presentations</h2></div>
+  <dl class="rows">
+   <dt>Dec 2026</dt><dd><a href="https://www.lfopensource.cn/pytorch-day-china/program/schedule/?id=1382820">Xiaohongshu Dots Inference Infrastructure: Supporting Agentic Workloads and Practical Applications ↗</a><p>PyTorch Day China 2026 · Efficient Inference &amp; Deployment</p></dd>
+   <dt>Nov 2026</dt><dd><a href="https://www.ml-summit.org/speaker/1396?lang=en&amp;uid=c1051">Xiaohongshu Dots: Building Inference Infrastructure for Agentic Workloads and Real-World Applications ↗</a><p>Singularity Intelligent Technology Summit 2026 · Beijing</p></dd>
+   <dt>Sep 2026</dt><dd><a href="https://gacs.zhidx.com/2026/" title="HiSparse 稀疏注意力模型 KV 分层与 CXL 池化技术研究">HiSparse: Hierarchical KV Caching and CXL Memory Pooling for Sparse Attention ↗</a><p>Global AI Chip Summit 2026 (GACS) · LLM KV Cache Workshop, Shanghai</p></dd>
+  </dl>
+ </section>
+ <section id="experience">
+  <div class="head"><h2>Experience</h2></div>
+  <dl class="rows">
+   <dt>2026</dt><dd><strong>Xiaohongshu · Dots</strong><p>Dots-Ace Intern · Inference infrastructure for multi-turn agents and tool use.</p></dd>
+   <dt>Dec 2025 – Jul 2026</dt><dd><strong>Alibaba Cloud · Apsara Lab, MLSys</strong><p>Research Intern, mentored by <a href="https://stmatengss.github.io/">Teng Ma</a>. I worked on CXL memory pooling, sparse attention, and KV cache management in SGLang and Mooncake.</p></dd>
+   <dt>2023 – Present</dt><dd><strong>Peking University</strong><p>Ph.D. student in Computer Architecture, School of Computer Science. Expected graduation in 2028.</p></dd>
+   <dt>2019 – 2023</dt><dd><strong>Northwestern Polytechnical University</strong><p>Bachelor’s degree in Computer Science and Technology.</p></dd>
+  </dl>
+ </section>
+ <section id="awards">
+  <div class="head"><h2>Honors &amp; Awards</h2></div>
+  <dl class="rows">
+   <dt>2025</dt><dd>Second Place, ICCAD CADathlon</dd>
+   <dt>2025</dt><dd>Huawei Spark Award</dd>
+   <dt>2024</dt><dd>Best Paper Nomination, IEEE LLM-Aided Design Workshop, for <a href="https://arxiv.org/abs/2406.04373">VerilogReader</a></dd>
+   <dt>2022</dt><dd>Tencent Special Scholarship</dd>
+   <dt>2020, 2021</dt><dd>National Scholarship</dd>
+  </dl>
+ </section>
+ <footer><span>© 2026 Ruiyang Ma</span><a class="top" href="#about">Back to top ↑</a></footer>
+</main>
+<dialog id="citation" aria-labelledby="cite-title">
+ <div class="cite-top"><h2 id="cite-title">BibTeX</h2><button aria-label="Close citation" id="close">×</button></div>
+ <pre id="bibtext"></pre>
+ <button id="copy" aria-live="polite">Copy BibTeX</button>
+</dialog>
+<script>
+const one = s => document.querySelector(s);
+const all = s => Array.from(document.querySelectorAll(s));
+const menu = one('#menu'), toggle = one('#toggle');
+function setMenu(open) {
+  toggle.setAttribute('aria-expanded', String(open));
+  menu.classList.toggle('open',open);
+}
+toggle.onclick = () => setMenu(!menu.classList.contains('open'));
+document.addEventListener('click', e => { if (!toggle.contains(e.target)) setMenu(false) });
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape' && menu.classList.contains('open')) {setMenu(false);toggle.focus()}
+});
+const nav = all('nav a');
+function updateNav(){
+  let active=nav[0];
+  for (const a of nav) if (one(a.hash).getBoundingClientRect().top<=120) active=a;
+  if (window.innerHeight+scrollY>=document.documentElement.scrollHeight-3) active=nav.at(-1);
+  for(const a of nav) if (a===active) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');
+}
+window.addEventListener('scroll',updateNav,{passive:true});
+window.addEventListener('resize',updateNav);
+const filters=all('[data-filter]'), papers=all('.paper');
+function showPapers(filter){
+  for(const b of filters) b.setAttribute('aria-pressed',String(b.dataset.filter===filter));
+  for(const paper of papers) paper.hidden=filter!=='all' && !paper.dataset.tags.split(' ').includes(filter);
+  one('#more').hidden=filter!=='selected';
+  updateNav();
+}
+one('.filters').hidden=false;
+for(const b of filters) b.onclick=()=>showPapers(b.dataset.filter);
+one('#more').textContent='Show all '+papers.length+' publications ↓';
+one('#more').onclick=()=>{
+  showPapers('all');
+  one('[data-filter="all"]').focus({preventScroll:true});
+  one('#papers').scrollIntoView();
+};
+showPapers('selected');
+
+const dialog=one('#citation'), output=one('#bibtext'), copy=one('#copy');
+for (const b of all('.bib')) {
+  b.hidden=false;
+  b.onclick=()=>{
+    output.textContent=b.closest('.paper').querySelector('template').content.textContent.trim();
+    copy.textContent='Copy BibTeX';
+    dialog.showModal();
+  }
+}
+one('#close').onclick=()=>dialog.close();
+dialog.onclick=e=>{
+  const r=dialog.getBoundingClientRect();
+  if(e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) dialog.close();
+};
+copy.onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText(output.textContent);
+    copy.textContent='Copied!';
+  } catch {
+    const range=document.createRange();
+    range.selectNodeContents(output);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copy.textContent='Text selected. Press Ctrl+C or ⌘C';
+  }
+};
+const expand=one('#expand'), earlier=one('#earlier');
+expand.hidden=false;
+earlier.hidden=true;
+expand.onclick=()=>{
+  earlier.hidden=!earlier.hidden;
+  expand.textContent=earlier.hidden?'Show more ↓':'Show less ↑';
+  expand.setAttribute('aria-expanded',String(!earlier.hidden));
+};
+
+</script>
+</body>
+</html>
