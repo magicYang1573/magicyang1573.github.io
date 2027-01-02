@@ -1,0 +1,53 @@
+name: Sync Google Scholar
+
+on:
+  schedule:
+    - cron: '23 23 * * *'  # 07:23 Asia/Shanghai
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/scholar.yml'
+      - '.github/scripts/sync_scholar.py'
+
+concurrency:
+  group: scholar-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Read the public profile and validate its all-time metrics
+        run: python3 .github/scripts/sync_scholar.py
+      - name: Commit only changed statistics
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "The homepage is up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git commit -m 'Sync Google Scholar statistics'
+          git push origin HEAD:main
+      # A GITHUB_TOKEN push alone does not trigger branch-based Pages builds.
+      - name: Publish if the public homepage is behind
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if curl -fsS --max-time 20 "https://magicyang1573.github.io/?rev=$(git rev-parse HEAD)" -o "$RUNNER_TEMP/page.html" &&
+            cmp -s index.html "$RUNNER_TEMP/page.html"; then
+            echo "Already published."
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
